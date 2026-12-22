@@ -1,0 +1,6 @@
+{
+  "name": "Zentro",
+  "description": "Clean modern white search engine and fast web crawler with Google Sign-In, Zentro Mail (@zentro.mail), Zentro Workspace (Drive, Docs, Sheets, Calendar, Keep), and Zentro Play.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

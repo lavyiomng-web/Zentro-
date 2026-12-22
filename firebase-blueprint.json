@@ -1,0 +1,78 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Zentro user profile linked to Google Sign-In and optional @zentro.mail address.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "googleEmail": { "type": "string", "description": "Verified Google account email" },
+        "zentroEmail": { "type": "string", "description": "Custom @zentro.mail workspace address" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["uid", "displayName", "googleEmail", "updatedAt"]
+    },
+    "ZentroDoc": {
+      "title": "ZentroDoc",
+      "description": "Document authored in Zentro Docs.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "title": { "type": "string", "description": "Document title" },
+        "content": { "type": "string", "description": "Document plain text content" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp" }
+      },
+      "required": ["userId", "title", "content", "createdAt", "updatedAt"]
+    },
+    "ZentroNote": {
+      "title": "ZentroNote",
+      "description": "Quick note authored in Zentro Keep.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "title": { "type": "string", "description": "Note title" },
+        "body": { "type": "string", "description": "Note body text" },
+        "colorKey": { "type": "string", "description": "Subtle card tint key" },
+        "pinned": { "type": "boolean", "description": "Pinned to top of Zentro Keep" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp" }
+      },
+      "required": ["userId", "title", "body", "colorKey", "pinned", "createdAt", "updatedAt"]
+    },
+    "ZentroEvent": {
+      "title": "ZentroEvent",
+      "description": "Calendar event stored in Zentro Calendar.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "title": { "type": "string", "description": "Event title" },
+        "dateIso": { "type": "string", "description": "Date in YYYY-MM-DD format" },
+        "timeLabel": { "type": "string", "description": "Display time label" },
+        "location": { "type": "string", "description": "Optional location or link" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp" }
+      },
+      "required": ["userId", "title", "dateIso", "timeLabel", "location", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "User profile document owned by authenticated Google user."
+    },
+    "/users/{userId}/docs/{docId}": {
+      "schema": { "$ref": "ZentroDoc" },
+      "description": "Zentro Docs owned by user."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "ZentroNote" },
+      "description": "Zentro Keep notes owned by user."
+    },
+    "/users/{userId}/events/{eventId}": {
+      "schema": { "$ref": "ZentroEvent" },
+      "description": "Zentro Calendar events owned by user."
+    }
+  }
+}
