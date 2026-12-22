@@ -9,15 +9,62 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Unzip project
-        run: unzip -o -q ./*.zip -d project
-      - name: Create debug key
-        working-directory: project
-        run: keytool -genkeypair -keystore debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+      - name: Put google-services.json in app folder
+        run: if [ -f google-services.json ]; then cp google-services.json app/; fi
+      - name: Restore signing key
+        run: |
+          base64 -d > debug.keystore <<'KEY'
+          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
+          KEY
       - name: Build
-        working-directory: project
         run: bash gradlew assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: Mausam-APK
-          path: project/app/build/outputs/apk/debug/*.apk
+          path: app/build/outputs/apk/debug/*.apk
